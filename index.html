@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تمرات · أوبسيديان | تمور فاخرة، الرياض</title>
+<meta name="description" content="تمرات (TMRAAT) للتمور الفاخرة في الرياض. سكري، خلاص، مجدول، عجوة. تجربة تمور استثنائية، جملة ومفرق. اطلب عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12100c;
+    --bg-2:#191510;
+    --bg-3:#211b13;
+    --amber:#d9a441;
+    --amber-2:#e8b95a;
+    --bronze:#a9772f;
+    --gold-soft:#e6c98a;
+    --ink:#f3ead8;
+    --muted:#a99a80;
+    --line:rgba(217,164,65,.18);
+    --line-soft:rgba(243,234,216,.08);
+    --shadow:0 40px 90px -40px rgba(0,0,0,.85);
+    --nav-w:82px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.85;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.03em}
+  .num{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:normal}
+  h1,h2,h3{line-height:1.32;font-weight:800;color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--amber);
+    font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;display:inline-block;margin-bottom:.7rem;
+  }
+  .num-label{color:var(--bronze);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;margin-inline-end:.7rem}
+
+  /* Preloader */
+  #pre{position:fixed;inset:0;z-index:3000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;transition:opacity .6s}
+  #pre .mark{font-size:2.6rem;font-weight:800;color:var(--amber);letter-spacing:.04em}
+  #pre .bar{width:130px;height:2px;background:var(--bg-3);overflow:hidden}
+  #pre .bar span{display:block;height:100%;width:40%;background:var(--amber);animation:load 1.1s infinite}
+  @keyframes load{0%{transform:translateX(-130%)}100%{transform:translateX(340%)}}
+
+  /* ===== Vertical sticky side nav (desktop) ===== */
+  .sidenav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--nav-w);z-index:800;background:var(--bg-2);border-inline-end:1px solid var(--line-soft);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.6rem 0}
+  .sidenav .logo{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:1.15rem;color:var(--amber);letter-spacing:.1em}
+  .sidenav .dots{display:flex;flex-direction:column;gap:1.3rem;align-items:center}
+  .sidenav .dots a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--bronze);transition:.3s;position:relative}
+  .sidenav .dots a.active,.sidenav .dots a:hover{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px rgba(217,164,65,.6)}
+  .sidenav .dots a span{position:absolute;inset-inline-start:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.78rem;color:var(--muted);opacity:0;pointer-events:none;transition:.25s;font-family:'Tajawal'}
+  .sidenav .dots a:hover span{opacity:1;color:var(--ink)}
+  .sidenav .wa{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--muted);font-size:.85rem;letter-spacing:.06em}
+  .sidenav .wa:hover{color:var(--amber)}
+
+  /* top mobile bar */
+  .topbar{display:none;position:fixed;top:0;inset-inline:0;z-index:800;height:60px;background:rgba(18,16,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);align-items:center;justify-content:space-between;padding-inline:20px}
+  .topbar b{font-size:1.35rem;color:var(--amber);font-weight:800}
+  .topbar .en{font-size:.85rem;color:var(--bronze)}
+  .burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--amber);border-radius:2px;transition:.3s}
+
+  /* mobile menu RTL */
+  .menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;transform:translateX(106%);transition:.3s;background:var(--bg-2);z-index:1200;padding:2.4rem 1.8rem;display:flex;flex-direction:column;gap:.3rem;box-shadow:var(--shadow);border-inline-start:1px solid var(--line)}
+  .menu.open{transform:translateX(0)}
+  .menu a{padding:.9rem .4rem;border-bottom:1px solid var(--line-soft);font-weight:700;font-size:1.08rem;color:var(--ink)}
+  .menu a:hover{color:var(--amber)}
+  .menu .close{align-self:flex-start;background:none;border:0;font-size:2rem;color:var(--amber);cursor:pointer;margin-bottom:.8rem;line-height:1}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1100;opacity:0;pointer-events:none;transition:.3s}
+  .scrim.show{opacity:1;pointer-events:auto}
+
+  /* ===== Layout shell offset for sidenav ===== */
+  .shell{margin-inline-start:var(--nav-w)}
+
+  /* ===== Full-bleed Ken Burns hero ===== */
+  .hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .kb{position:absolute;inset:0;background:url('assets/img/p01.jpg') center/cover no-repeat;animation:kenburns 20s ease-in-out infinite alternate;will-change:transform}
+  @keyframes kenburns{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.22) translate(-2%,-3%)}}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,12,.55) 0%,rgba(18,16,12,.2) 35%,rgba(18,16,12,.85) 100%)}
+  .hero .veil2{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 100%,rgba(217,164,65,.14),transparent 70%)}
+  .hero-inner{position:relative;z-index:2;padding:clamp(2rem,6vw,5rem);max-width:820px}
+  .hero .eyebrow{opacity:0;animation:rise .9s .2s forwards}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.22;margin-bottom:1.3rem;opacity:0;animation:rise .9s .35s forwards}
+  .hero h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--amber);font-weight:600}
+  .hero p{max-width:560px;color:rgba(243,234,216,.86);font-size:clamp(1.05rem,2.2vw,1.22rem);margin-bottom:2rem;opacity:0;animation:rise .9s .5s forwards}
+  .hero .acts{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:rise .9s .65s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  .scroll-hint{position:absolute;inset-inline-end:clamp(2rem,6vw,5rem);inset-block-end:2rem;z-index:2;color:var(--gold-soft);font-size:.8rem;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.85}
+  .scroll-hint .line{width:1px;height:40px;background:linear-gradient(var(--amber),transparent);animation:scrolldrop 2s infinite}
+  @keyframes scrolldrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 2rem;border-radius:4px;font-weight:700;font-size:1rem;transition:.35s;cursor:pointer;border:0;font-family:inherit}
+  .btn-amber{background:var(--amber);color:var(--bg)}
+  .btn-amber:hover{background:var(--amber-2);transform:translateY(-3px);box-shadow:0 20px 40px -18px rgba(217,164,65,.55)}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-line:hover{border-color:var(--amber);color:var(--amber)}
+  .btn .arrow{transition:.3s}
+  .btn:hover .arrow{transform:translateX(-5px)}
+
+  /* ===== Section heads ===== */
+  section{padding:clamp(4rem,9vw,7rem) clamp(1.4rem,5vw,4rem);position:relative}
+  .band-label{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+  .band-label .ln{height:1px;flex:1;max-width:70px;background:var(--bronze)}
+  .band-label span{color:var(--amber);font-weight:700;letter-spacing:.04em;font-size:.85rem}
+
+  /* ===== Asymmetric split (alternating) ===== */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch;max-width:1240px;margin-inline:auto;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;background:var(--bg-2)}
+  .split.rev{grid-template-columns:.85fr 1.15fr}
+  .split .media{position:relative;overflow:hidden;min-height:380px}
+  .split .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .split:hover .media img{transform:scale(1.06)}
+  .split .media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,12,.4),transparent)}
+  .split.rev .media::after{background:linear-gradient(-90deg,rgba(18,16,12,.4),transparent)}
+  .split .content{padding:clamp(2rem,4vw,3.6rem);display:flex;flex-direction:column;justify-content:center}
+  .split.rev .media{order:2}
+  .split.rev .content{order:1}
+  .split h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:1rem}
+  .split h2 em{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  .split p{color:var(--muted);font-size:1.06rem;margin-bottom:1rem}
+  .split .order-link{margin-top:.6rem;align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;color:var(--amber);font-weight:700;border-bottom:1px solid var(--bronze);padding-bottom:3px;transition:.3s}
+  .split .order-link:hover{gap:.8rem;border-color:var(--amber)}
+  .splits-stack{display:flex;flex-direction:column;gap:clamp(1.6rem,3vw,2.4rem)}
+
+  /* ===== Intro band ===== */
+  .intro{text-align:center;max-width:760px;margin-inline:auto}
+  .intro h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1.2rem;line-height:1.3}
+  .intro h2 em{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  .intro p{color:var(--muted);font-size:1.14rem}
+
+  /* ===== Sticky product showcase ===== */
+  #showcase{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+  .showcase-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);max-width:1240px;margin-inline:auto;align-items:start}
+  .showcase-sticky{position:sticky;top:90px}
+  .showcase-sticky .eyebrow{margin-bottom:.5rem}
+  .showcase-sticky h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:1rem;line-height:1.32}
+  .showcase-sticky h2 em{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  .showcase-sticky p{color:var(--muted);font-size:1.06rem;margin-bottom:1.6rem}
+  .prod-list{display:flex;flex-direction:column;gap:1rem}
+  .prod{display:grid;grid-template-columns:96px 1fr auto;gap:1.2rem;align-items:center;background:var(--bg-3);border:1px solid var(--line-soft);border-radius:8px;padding:.9rem;transition:.35s;cursor:pointer}
+  .prod:hover{border-color:var(--amber);transform:translateX(-6px);background:#251d13}
+  .prod .thumb{width:96px;height:96px;border-radius:6px;overflow:hidden}
+  .prod .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .prod:hover .thumb img{transform:scale(1.1)}
+  .prod .info h3{font-size:1.25rem;margin-bottom:.2rem}
+  .prod .info .k{color:var(--bronze);font-size:.8rem;font-weight:700;margin-bottom:.35rem}
+  .prod .info p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0}
+  .prod .go{color:var(--amber);font-size:1.4rem;transition:.3s}
+  .prod:hover .go{transform:translateX(-4px)}
+
+  /* ===== Marquee ===== */
+  .strip{background:var(--bg);color:var(--gold-soft);padding:1rem 0;overflow:hidden;white-space:nowrap;border-block:1px solid var(--line-soft)}
+  .strip .track{display:inline-flex;gap:2.6rem;animation:marq 24s linear infinite}
+  .strip span{font-weight:500;font-size:1rem;letter-spacing:.03em}
+  .strip .en{color:var(--amber);font-size:1.2rem}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ===== Gift CTA band ===== */
+  #gift{background:linear-gradient(135deg,#1c160e,#241a0e);text-align:center}
+  #gift .inner{max-width:720px;margin-inline:auto}
+  #gift h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem;line-height:1.3}
+  #gift h2 em{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  #gift p{color:var(--muted);font-size:1.1rem;margin-bottom:2rem}
+  .gift-tags{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem}
+  .gift-tags span{border:1px solid var(--line);border-radius:100px;padding:.4rem 1.1rem;color:var(--gold-soft);font-size:.9rem}
+
+  /* ===== Order form ===== */
+  #order{background:var(--bg)}
+  .order-wrap{max-width:1140px;margin-inline:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .order-side .eyebrow{margin-bottom:.6rem}
+  .order-side h2{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:1.1rem;line-height:1.3}
+  .order-side h2 em{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  .order-side p{color:var(--muted);font-size:1.08rem;margin-bottom:1.8rem}
+  .order-side .contact-line{display:flex;align-items:center;gap:.7rem;color:var(--gold-soft);font-weight:700;margin-bottom:.7rem}
+  .order-side .contact-line svg{fill:var(--amber);width:22px;height:22px;flex-shrink:0}
+  .order-form{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:clamp(1.6rem,4vw,2.6rem);box-shadow:var(--shadow)}
+  .field{margin-bottom:1.15rem}
+  .field label{display:block;font-weight:700;margin-bottom:.5rem;color:var(--gold-soft);font-size:.92rem}
+  .field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line-soft);border-radius:8px;font-family:inherit;font-size:1rem;background:var(--bg-3);color:var(--ink);transition:.25s}
+  .field textarea{resize:vertical;min-height:78px}
+  .field input::placeholder,.field textarea::placeholder{color:#7a6d57}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(217,164,65,.12)}
+  .field select{color:var(--ink)}
+  .field select option{background:var(--bg-2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+  .send-wa{width:100%;background:#25a34a;color:#fff;border:0;padding:1.05rem;border-radius:10px;font-family:inherit;font-weight:700;font-size:1.06rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:.3s;margin-top:.4rem}
+  .send-wa:hover{background:#1e8a3d;transform:translateY(-2px);box-shadow:0 16px 34px -16px rgba(37,163,74,.6)}
+
+  /* ===== Footer ===== */
+  footer{background:var(--bg-2);border-top:1px solid var(--line-soft);padding:3rem clamp(1.4rem,5vw,4rem) 2rem}
+  .foot-grid{max-width:1140px;margin-inline:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem}
+  footer h4{color:var(--ink);font-size:1rem;margin-bottom:1rem}
+  footer .fb b{font-size:1.7rem;color:var(--amber);display:block;margin-bottom:.5rem}
+  footer .fb p{color:var(--muted);max-width:340px}
+  footer a{color:var(--muted);display:block;padding:.28rem 0;transition:.2s}
+  footer a:hover{color:var(--amber)}
+  footer .contact{direction:ltr;text-align:start}
+  .foot-bottom{max-width:1140px;margin:2.2rem auto 0;border-top:1px solid var(--line-soft);padding-top:1.4rem;text-align:center;color:var(--muted);font-size:.85rem}
+
+  /* WA float */
+  .wa-float{position:fixed;bottom:22px;left:22px;right:auto;z-index:1000;width:60px;height:60px;background:#25a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px -8px rgba(37,163,74,.6);transition:.3s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25a34a;animation:pulse 2.4s infinite;z-index:-1}
+  @keyframes pulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .sidenav{display:none}
+    .topbar{display:flex}
+    .shell{margin-inline-start:0;padding-top:60px}
+    .hero{margin-top:-60px;height:100vh}
+    .split,.split.rev{grid-template-columns:1fr}
+    .split.rev .media{order:0}
+    .split.rev .content{order:0}
+    .split .media{min-height:260px}
+    .showcase-grid,.order-wrap,.foot-grid{grid-template-columns:1fr}
+    .showcase-sticky{position:static}
+  }
+  @media(max-width:520px){
+    .row2{grid-template-columns:1fr}
+    .hero .acts{flex-direction:column}
+    .hero .acts .btn{width:100%;justify-content:center}
+    .prod{grid-template-columns:70px 1fr auto}
+    .prod .thumb{width:70px;height:70px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001s!important;transition-duration:.001s!important}
+    .hero .kb{animation:none}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="pre"><div class="mark">تمرات</div><div class="bar"><span></span></div></div>
+
+<!-- Side nav (desktop) -->
+<aside class="sidenav">
+  <a href="#top" class="logo">تمرات · TMRAAT</a>
+  <div class="dots">
+    <a href="#top" data-sec="top"><span>الرئيسية</span></a>
+    <a href="#collection" data-sec="collection"><span>التشكيلة</span></a>
+    <a href="#showcase" data-sec="showcase"><span>الأصناف</span></a>
+    <a href="#gift" data-sec="gift"><span>الهدايا</span></a>
+    <a href="#order" data-sec="order"><span>اطلب</span></a>
+  </div>
+  <a href="https://wa.me/966501114435" class="wa" target="_blank" rel="noopener">WhatsApp</a>
+</aside>
+
+<!-- Mobile top bar -->
+<div class="topbar">
+  <a href="#top" style="display:flex;align-items:baseline;gap:.4rem"><b>تمرات</b><span class="en">TMRAAT</span></a>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu">
+  <button class="close" id="menuClose" aria-label="إغلاق">&times;</button>
+  <a href="#top">الرئيسية</a>
+  <a href="#collection">التشكيلة</a>
+  <a href="#showcase">الأصناف</a>
+  <a href="#gift">صناديق الهدايا</a>
+  <a href="#order">اطلب عبر واتساب</a>
+</nav>
+
+<div class="shell" id="top">
+
+  <!-- Ken Burns hero -->
+  <header class="hero">
+    <div class="kb"></div>
+    <div class="veil"></div>
+    <div class="veil2"></div>
+    <div class="hero-inner">
+      <span class="eyebrow">TMRAAT · Riyadh</span>
+      <h1>تمورٌ <em>فاخرة</em><br>لِمن يعرف الفرق</h1>
+      <p>تجربةٌ استثنائية من أجود التمور السعودية المنتقاة، تُقدَّم بعنايةٍ تليق بذائقتك ومناسباتك. من قلب الرياض، جملةً ومفرقاً.</p>
+      <div class="acts">
+        <a href="#order" class="btn btn-amber">اطلب عبر واتساب <span class="arrow">←</span></a>
+        <a href="#collection" class="btn btn-line">اكتشف التشكيلة</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>مرّر</span><div class="line"></div></div>
+  </header>
+
+  <!-- Intro band -->
+  <section>
+    <div class="intro reveal">
+      <span class="eyebrow">مرحباً بك</span>
+      <h2>حيث يلتقي <em>التراث</em> بالجودة</h2>
+      <p>في «تمرات» لا نبيع تمراً فحسب، بل ننتقيه حبّةً حبّة من أفضل المصادر، لنقدّم لك على مائدتك ما يستحقّ اسمه. سكري ذهبي، خلاص، مجدول، عجوة، وأكثر، طازجٌ كل يوم.</p>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span>سكري</span><span class="en">·</span><span>خلاص</span><span class="en">·</span><span>مجدول</span><span class="en">·</span><span>عجوة</span><span class="en">·</span><span>رطب</span><span class="en">·</span><span>معمول</span><span class="en">·</span><span>دبس تمر</span><span class="en">·</span>
+      <span>سكري</span><span class="en">·</span><span>خلاص</span><span class="en">·</span><span>مجدول</span><span class="en">·</span><span>عجوة</span><span class="en">·</span><span>رطب</span><span class="en">·</span><span>معمول</span><span class="en">·</span><span>دبس تمر</span><span class="en">·</span>
+    </div>
+  </div>
+
+  <!-- Alternating asymmetric splits -->
+  <section id="collection">
+    <div class="band-label reveal"><span class="ln"></span><span>تشكيلتنا</span></div>
+    <div class="splits-stack">
+
+      <div class="split reveal">
+        <div class="media"><img src="assets/img/p05.jpg" alt="تمر سكري ذهبي"></div>
+        <div class="content">
+          <span class="num-label">01</span>
+          <h2>السكري <em>الذهبي</em></h2>
+          <p>تمرة الضيافة الأولى، بلونها الذهبي وقوامها الهش وحلاوتها المتوازنة. اختيار الموائد الكريمة والمجالس السعودية.</p>
+          <a href="#order" class="order-link" data-prod="سكري ذهبي">اطلب هذا الصنف <span>←</span></a>
+        </div>
+      </div>
+
+      <div class="split rev reveal">
+        <div class="media"><img src="assets/img/p01.jpg" alt="رطب وتمر طازج منتقى"></div>
+        <div class="content">
+          <span class="num-label">02</span>
+          <h2>الخلاص <em>والرطب</em></h2>
+          <p>نكهةٌ غنيّة تميل إلى الكراميل، وقوامٌ طريّ يذوب في الفم. رفيق القهوة العربية الأمثل، وطازجٌ في موسمه.</p>
+          <a href="#order" class="order-link" data-prod="خلاص">اطلب هذا الصنف <span>←</span></a>
+        </div>
+      </div>
+
+      <div class="split reveal">
+        <div class="media"><img src="assets/img/p07.jpg" alt="تمر مجدول فاخر"></div>
+        <div class="content">
+          <span class="num-label">03</span>
+          <h2>المجدول <em>الملكي</em></h2>
+          <p>حبّاتٌ كبيرة ولحمٌ وافر ونكهةٌ ثرية. ملك التمور للضيافة الراقية وأجمل صناديق الإهداء.</p>
+          <a href="#order" class="order-link" data-prod="مجدول">اطلب هذا الصنف <span>←</span></a>
+        </div>
+      </div>
+
+      <div class="split rev reveal">
+        <div class="media"><img src="assets/img/p04.jpg" alt="عجوة وتمور معجونة تراثية"></div>
+        <div class="content">
+          <span class="num-label">04</span>
+          <h2>العجوة <em>الأصيلة</em></h2>
+          <p>تمرٌ داكنٌ متماسك بنكهةٍ عميقة وأصيلة، محبوبٌ في كل بيت ولكل مناسبة. تراثٌ في كل حبّة.</p>
+          <a href="#order" class="order-link" data-prod="عجوة">اطلب هذا الصنف <span>←</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sticky product showcase -->
+  <section id="showcase">
+    <div class="showcase-grid">
+      <div class="showcase-sticky reveal">
+        <span class="eyebrow">The Selection</span>
+        <h2>كل صنفٍ له <em>مكانه</em></h2>
+        <p>من الضيافة اليومية إلى المناسبات الكبرى وصناديق الهدايا، لدينا الصنف المناسب لكل لحظة. اختر ما يناسبك، وسنجهّزه لك طازجاً.</p>
+        <a href="#order" class="btn btn-amber">اطلب الآن <span class="arrow">←</span></a>
+      </div>
+      <div class="prod-list">
+        <a href="#order" class="prod reveal" data-prod="سكري ذهبي">
+          <div class="thumb"><img src="assets/img/p06.jpg" alt="سكري ذهبي"></div>
+          <div class="info"><div class="k">الأكثر طلباً</div><h3>سكري ذهبي</h3><p>ذهبيّ، هش، وحلاوة متوازنة.</p></div>
+          <div class="go">←</div>
+        </a>
+        <a href="#order" class="prod reveal" data-prod="مجدول">
+          <div class="thumb"><img src="assets/img/p07.jpg" alt="مجدول"></div>
+          <div class="info"><div class="k">فاخر</div><h3>مجدول</h3><p>حبّات كبيرة ولحم وافر.</p></div>
+          <div class="go">←</div>
+        </a>
+        <a href="#order" class="prod reveal" data-prod="رطب ممتاز">
+          <div class="thumb"><img src="assets/img/p01.jpg" alt="رطب"></div>
+          <div class="info"><div class="k">طازج</div><h3>رطب ممتاز</h3><p>طريّ ونضجٌ متكامل في موسمه.</p></div>
+          <div class="go">←</div>
+        </a>
+        <a href="#order" class="prod reveal" data-prod="منتجات تمر مشكّلة">
+          <div class="thumb"><img src="assets/img/p08.jpg" alt="معمول ودبس ومنتجات تمر"></div>
+          <div class="info"><div class="k">مشكّل</div><h3>منتجات التمر</h3><p>معمول، دبس، وتمر محشو بالمكسرات.</p></div>
+          <div class="go">←</div>
+        </a>
+        <a href="#order" class="prod reveal" data-prod="صندوق هدية">
+          <div class="thumb"><img src="assets/img/p02.jpg" alt="صناديق هدايا"></div>
+          <div class="info"><div class="k">للإهداء</div><h3>صناديق الهدايا</h3><p>تشكيلة منتقاة بتغليف فاخر.</p></div>
+          <div class="go">←</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift band -->
+  <section id="gift">
+    <div class="inner reveal">
+      <span class="eyebrow">Gift Boxes</span>
+      <h2>هديّةٌ تحمل <em>ذوقك</em> وكرمك</h2>
+      <p>لكل مناسبةٍ صندوق. نجهّز لك تشكيلةً منتقاة من أفخر التمور في تغليفٍ أنيق يليق باسمك ومقامك. للأعياد، للمجالس، وللضيافة الخاصة.</p>
+      <div class="gift-tags">
+        <span>الأعياد</span><span>المناسبات</span><span>الضيافة</span><span>كميات المجالس</span>
+      </div>
+      <a href="#order" class="btn btn-amber">جهّز صندوق هدية <span class="arrow">←</span></a>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section id="order">
+    <div class="order-wrap">
+      <div class="order-side reveal">
+        <span class="eyebrow">اطلب عبر واتساب</span>
+        <h2>اطلب تمورك <em>الآن</em></h2>
+        <p>عبّئ طلبك في النموذج، وسيُفتح واتساب برسالتك جاهزة لنكمل التفاصيل معك مباشرة.</p>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.5-.9 2.6 0 1.5 1.1 3 1.2 3.2.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+          <span dir="ltr">0501 114 435</span>
+        </div>
+        <div class="contact-line" style="color:var(--muted);font-weight:500">الرياض · المملكة العربية السعودية</div>
+      </div>
+      <div class="order-form reveal">
+        <div class="field">
+          <label for="fname">الاسم</label>
+          <input type="text" id="fname" placeholder="اسمك الكريم">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fprod">المنتج</label>
+            <select id="fprod">
+              <option value="سكري ذهبي">سكري ذهبي</option>
+              <option value="خلاص">خلاص</option>
+              <option value="مجدول">مجدول</option>
+              <option value="عجوة">عجوة</option>
+              <option value="رطب ممتاز">رطب ممتاز</option>
+              <option value="صندوق هدية">صندوق هدية</option>
+              <option value="منتجات تمر مشكّلة">منتجات تمر مشكّلة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fqty">الكمية</label>
+            <input type="text" id="fqty" placeholder="مثال: 3 كيلو">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fnotes">ملاحظات</label>
+          <textarea id="fnotes" placeholder="وقت الاستلام، تفضيلات التغليف، أو أي طلب خاص"></textarea>
+        </div>
+        <button class="send-wa" id="sendWa">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.5-.9 2.6 0 1.5 1.1 3 1.2 3.2.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+          إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-grid">
+      <div class="fb">
+        <b>تمرات <span class="en" style="font-size:1rem;color:var(--bronze)">TMRAAT</span></b>
+        <p>للتمور الفاخرة · جملة ومفرق · الرياض. نختار لكم أجود التمور السعودية بنكهةٍ أصيلة وجودةٍ تليق بموائدكم.</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <a href="#collection">التشكيلة</a>
+        <a href="#showcase">الأصناف</a>
+        <a href="#gift">صناديق الهدايا</a>
+        <a href="#order">اطلب الآن</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <div class="contact">
+          <a href="https://wa.me/966501114435">WhatsApp · 0501 114 435</a>
+          <a href="#">الرياض · السعودية</a>
+          <a href="#">4.6 ★ · Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span class="num">2026</span> تمرات للتمور الفاخرة · جميع الحقوق محفوظة</div>
+  </footer>
+
+</div>
+
+<a class="wa-float" href="https://wa.me/966501114435" aria-label="واتساب" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.5-.9 2.6 0 1.5 1.1 3 1.2 3.2.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  window.addEventListener('load',function(){
+    var p=document.getElementById('pre');
+    if(p){p.style.opacity='0';setTimeout(function(){p.style.display='none';},600);}
+  });
+
+  var burger=document.getElementById('burger'),
+      menu=document.getElementById('menu'),
+      scrim=document.getElementById('scrim'),
+      closeBtn=document.getElementById('menuClose');
+  function openMenu(){menu.classList.add('open');scrim.classList.add('show');}
+  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('show');}
+  if(burger)burger.addEventListener('click',openMenu);
+  if(closeBtn)closeBtn.addEventListener('click',closeMenu);
+  if(scrim)scrim.addEventListener('click',closeMenu);
+
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  function revealEl(el){el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){revealEl(e.target);io.unobserve(e.target);}});
+    },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    reveals.forEach(function(el){io.observe(el);});
+  }else{reveals.forEach(revealEl);}
+  function safetyNet(){
+    reveals.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight&&r.bottom>0)revealEl(el);
+    });
+  }
+  window.addEventListener('scroll',safetyNet,{passive:true});
+  window.addEventListener('load',safetyNet);
+  setTimeout(safetyNet,300);
+  window.addEventListener('load',function(){
+    document.querySelectorAll('#order .reveal').forEach(revealEl);
+  });
+
+  // Side-nav active state
+  var dots=[].slice.call(document.querySelectorAll('.sidenav .dots a'));
+  var secs=['top','collection','showcase','gift','order'].map(function(id){return document.getElementById(id);});
+  function spy(){
+    var y=window.pageYOffset+window.innerHeight*0.4;
+    var cur='top';
+    secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s.id;});
+    dots.forEach(function(d){d.classList.toggle('active',d.getAttribute('data-sec')===cur);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  spy();
+
+  var HEADER=74;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id==='#'||id.length<2)return;
+      var t=document.querySelector(id);
+      if(!t)return;
+      e.preventDefault();
+      closeMenu();
+      t.querySelectorAll('.reveal').forEach(revealEl);
+      if(t.classList.contains('reveal'))revealEl(t);
+      var offset=window.innerWidth<=900?HEADER:12;
+      var y=t.getBoundingClientRect().top+window.pageYOffset-offset;
+      window.scrollTo({top:y,behavior:'smooth'});
+      var prod=a.getAttribute('data-prod');
+      if(prod){var sel=document.getElementById('fprod');if(sel)sel.value=prod;}
+    });
+  });
+
+  var sendBtn=document.getElementById('sendWa');
+  if(sendBtn){
+    sendBtn.addEventListener('click',function(){
+      var name=(document.getElementById('fname').value||'').trim();
+      var prod=document.getElementById('fprod').value;
+      var qty=(document.getElementById('fqty').value||'').trim();
+      var notes=(document.getElementById('fnotes').value||'').trim();
+      var msg='السلام عليكم، أرغب بطلب من متجر تمرات:\n';
+      msg+='• الاسم: '+(name||'غير محدد')+'\n';
+      msg+='• المنتج: '+prod+'\n';
+      msg+='• الكمية: '+(qty||'غير محددة')+'\n';
+      if(notes)msg+='• ملاحظات: '+notes+'\n';
+      msg+='\nشكراً لكم.';
+      var url='https://wa.me/966501114435?text='+encodeURIComponent(msg);
+      window.open(url,'_blank');
+    });
+  }
+})();
+</script>
+</body>
+</html>
